@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-24T05:48:54.308841+00:00",
+  "models": [
+    {
+      "model_id": "granite-3.3-2b/granite-3.3-2b-instruct-Q4_K_M.gguf",
+      "sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+      "size_bytes": 1545303328,
+      "expected_sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+      "match": true
+    },
+    {
+      "model_id": "qwen2.5-1.5b/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "size_bytes": 1117320736,
+      "expected_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "match": true
+    },
+    {
+      "model_id": "qwen3-4b/Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "size_bytes": 2497280256,
+      "expected_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "match": true
+    }
+  ]
+}

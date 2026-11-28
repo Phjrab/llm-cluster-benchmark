@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "publication_date": "2026-11-28",
+  "measurement_period": [
+    "2026-10-14",
+    "2026-10-24"
+  ],
+  "publication_base_commit": "49bda2e866d8fa2f25280f6cf761fd09bfcd952f",
+  "classification": "EXPLORATORY_ACTUAL_HARDWARE_RESULTS",
+  "formal_claim_allowed": false,
+  "clinical_review": "PENDING",
+  "new_hardware_execution_for_publication": false,
+  "excluded": [
+    "raw prompts/responses",
+    "evaluator-only answer keys",
+    "SSH/API credentials and network inventory",
+    "private checkout paths",
+    "operational logs/process identities",
+    "model binaries"
+  ],
+  "file_checksum_scope": "all published files in this directory except MANIFEST.json itself",
+  "source_files_preserved": 53,
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 6556,
+      "sha256": "6759e8cfe146e6f8527a54c23fecdc0fa2549cd22e89109cec5c8d01e7b7055a"
+    },
+    {
+      "path": "SOURCE_CHECKSUMS.json",
+      "size_bytes": 7897,
+      "sha256": "1916a236731261075299ba7b1c99f43dc3adf3295615d29bb016f70d82509878"
+    },
+    {
+      "path": "jetson2/IDENTITY.json",
+      "size_bytes": 8416,
+      "sha256": "2fa7c2bdce7ca00ee944807cee98d1fab12963d97041af03d700e1ee5dc29e1d"
+    },
+    {
+      "path": "jetson2/REPORT.md",
+      "size_bytes": 12458,
+      "sha256": "691c44de2e86e5db82a464e8a695620b9b84cf2d91380e711667d94de8ea4093"
+    },
+    {
+      "path": "jetson2/cell_summary.csv",
+      "size_bytes": 8117,
+      "sha256": "1d1ff69164b52dcc30aa7333298d28e6438ea44b17a631171dd4ed675f409548"
+    },
+    {
+      "path": "jetson2/coverage.csv",
+      "size_bytes": 155,
+      "sha256": "ee7878420c4a72730452cc0903aaa21c83fb62e9aad42a98fd85e622a70c43a6"
+    },
+    {
+      "path": "jetson2/failures.csv",
+      "size_bytes": 244,
+      "sha256": "af49b6f9ac6737cfe83c76f56338ad833da98a9d9b7ee27ae64396947c59684e"
+    },
+    {
+      "path": "jetson2/figures/test_performance.png",
+      "size_bytes": 110430,
+      "sha256": "5f457d9639e6c4fb0fa93125dd16634fc6ed598d3480f95607f79e62b5ba678f"
+    },
+    {
+      "path": "jetson2/figures/test_performance.svg",
+      "size_bytes": 92810,
+      "sha256": "bd478391b5d7e16cbf598f268ad4a9d2b4eb6a36c6656770617847e047e28da9"
+    },
+    {
+      "path": "jetson2/figures/test_resources.png",
+      "size_bytes": 76315,
+      "sha256": "e03294ff404c70edf56ef2be59035a1d50aebceb6acda5cfc6112b869ca5de08"
+    },
+    {
+      "path": "jetson2/figures/test_resources.svg",
+      "size_bytes": 51810,
+      "sha256": "5b9c6cd9622d1fc255aea452139b5478d2ac57229510cbbbf7e67539f49c745d"
+    },
+    {
+      "path": "jetson2/run_metrics.csv",
+      "size_bytes": 14026,
+      "sha256": "9522f113739775798ad609ed5eb096aca8d07cdc36745ae2f16ee158f6c6f932"
+    },
+    {
+      "path": "jetson2/scaling.csv",
+      "size_bytes": 310,
+      "sha256": "2a4db15a131d16c5ac154ca027ec4655e76b5c1633e3f90dfa980fcb05b5eb34"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/IDENTITY.json",
+      "size_bytes": 864,
+      "sha256": "92d68e722983aa897976df9a6dcea7991c5a3de51c9c6118788cd6cb8f3fd70f"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/REPORT.md",
+      "size_bytes": 5077,
+      "sha256": "fef0f79fe7b353686770922c98a2073619e5b445004732697a83922167e5bf5b"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/cell_summary.csv",
+      "size_bytes": 7,
+      "sha256": "410f0d9cd0f7d301a94ed7fe486e60b5ee007fca5b7fc1e6bda3dc8475e7525c"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/coverage.csv",
+      "size_bytes": 83,
+      "sha256": "8fcdcfbb468966fa53535ff099c893f118d509febb137a1fc5f9b275ec01d186"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/failures.csv",
+      "size_bytes": 255,
+      "sha256": "8b8fa9e23bd2b38bb86781fe126389353153d88f0a3ff3d2743cd8bfda562a8f"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/run_metrics.csv",
+      "size_bytes": 1314,
+      "sha256": "2de18293b7e61afe4960eab27aceb99c9e48c448068f15b7e67f78d1a6198cd7"
+    },
+    {
+      "path": "jetson2-v1-safety-stop/scaling.csv",
+      "size_bytes": 7,
+      "sha256": "410f0d9cd0f7d301a94ed7fe486e60b5ee007fca5b7fc1e6bda3dc8475e7525c"
+    },
+    {
+      "path": "medical/COHORT_RESOURCE_SUMMARY.json",
+      "size_bytes": 1770,
+      "sha256": "2a7ab56ee7aa8c1dbf21d2edd96c84c9626c86d037f27a8916e3c33b785722fe"
+    },
+    {
+      "path": "medical/COHORT_SUMMARY.json",
+      "size_bytes": 1131,
+      "sha256": "146c0c420439220697fed80d9810a03d6fa4cecdd955b8dcb9b244ae3bb89fee"
+    },
+    {
+      "path": "medical/EXECUTION_MANIFEST.json",
+      "size_bytes": 3046,
+      "sha256": "6b9f90f162e7ab83149398c14afe2c6b2b120562118c2b94f1b754ec97c063f1"
+    },
+    {
+      "path": "medical/FINAL_MODEL_CHECKSUMS.json",
+      "size_bytes": 982,
+      "sha256": "73aef5782b3a12fd7e4ba560a1c2a88207d17b6896dcde76184f8fd9962d468b"
+    },
+    {
+      "path": "medical/REPORT.md",
+      "size_bytes": 11791,
+      "sha256": "c4acd406089af6de307560fd7b5b64bfdfca9aff278900451bdb4843088c3404"
+    },
+    {
+      "path": "medical/history/native.md",
+      "size_bytes": 6907,
+      "sha256": "6ae8f2c89a01fcf142741511c52f9c05bd5ab2fd10d4687ca14f193528627c3e"
+    },
+    {
+      "path": "medical/history/next.md",
+      "size_bytes": 6925,
+      "sha256": "57fc427b8ae792347ef14d78e43eae8c230a8b68a55dd397e4e4c1f3b371dded"
+    },
+    {
+      "path": "medical/history/operations.md",
+      "size_bytes": 3448,
+      "sha256": "46203f20a4ad0372708efa4042dc82a1514db7ab219e5ebf025f7d956a781372"
+    },
+    {
+      "path": "medical/history/paired.md",
+      "size_bytes": 10866,
+      "sha256": "875d0c05ba6d3e2e4b03e18b220d0cec86fb19cb86db75ebe9f78b809338fc20"
+    },
+    {
+      "path": "medical/jobs.json",
+      "size_bytes": 367344,
+      "sha256": "40245fbcb530cb3dfdba2476f4be798bc80cec613969f5faa49bebe70c0066e7"
+    },
+    {
+      "path": "medical/request_metrics.json",
+      "size_bytes": 280175,
+      "sha256": "cd332b5e806ceff6beb8fcc6defa378b63253c8892ce0f6fc7bc75fa908dd8ea"
+    },
+    {
+      "path": "medical/run_metrics.json",
+      "size_bytes": 3119260,
+      "sha256": "b74a5f138dc5327023b205aa410d635f55a252c302eae3c595bfa513b5e8c6a2"
+    },
+    {
+      "path": "pi4/IDENTITY.json",
+      "size_bytes": 12820,
+      "sha256": "f830ac8b1405f50c8be517af31dc408120aed054dcdcc92cc99cdff52968445d"
+    },
+    {
+      "path": "pi4/REPORT.md",
+      "size_bytes": 9652,
+      "sha256": "6ee88f30dae1ad9218502de5033f37a74745bfdf49b437d0b3b7ff0ccb3119dd"
+    },
+    {
+      "path": "pi4/cell_summary.csv",
+      "size_bytes": 6979,
+      "sha256": "af1130981776d29e1f2866da2fc8b9aee70626b4ea058e750ed1853a47dd4dd3"
+    },
+    {
+      "path": "pi4/coverage.csv",
+      "size_bytes": 199,
+      "sha256": "9b0741a46cbdc337246084f31ed8ffe4a69c8d27654cb41d88df28341830bb4d"
+    },
+    {
+      "path": "pi4/failures.csv",
+      "size_bytes": 766,
+      "sha256": "6c25ea6050749815932f4f26aa20438a635dc678d2fe57e80ea25564b976c15a"
+    },
+    {
+      "path": "pi4/figures/main_performance.png",
+      "size_bytes": 117151,
+      "sha256": "8c93822f37cffd3dcfcf4a4e2b4104e69a69f3619b34126040a130bc061138f8"
+    },
+    {
+      "path": "pi4/figures/main_performance.svg",
+      "size_bytes": 112151,
+      "sha256": "e1c2d3f95a871b30fe4cc2d09615dcdddf970d94cd6cf9d60a127d2e2190c8f2"
+    },
+    {
+      "path": "pi4/figures/main_resources.png",
+      "size_bytes": 80687,
+      "sha256": "bed9c38d581ac56bb5ffdf941e394753f2b252d39b8c2f4c08a091efbe1982d7"
+    },
+    {
+      "path": "pi4/figures/main_resources.svg",
+      "size_bytes": 58918,
+      "sha256": "2294dee6a67ee68f0ba41fe4c8af187022ace9ef918ee7aec6396cfa219dcb5c"
+    },
+    {
+      "path": "pi4/figures/pilot_performance.png",
+      "size_bytes": 99613,
+      "sha256": "deadfd15db7dfc12dbec3cad3ab9ed309e77f36c5a6d22bd796d2b34131c9785"
+    },
+    {
+      "path": "pi4/figures/pilot_performance.svg",
+      "size_bytes": 75856,
+      "sha256": "e9032b2ce341e1cda10ca6d816053f003969c4f03c2a2528287f21c4090a841e"
+    },
+    {
+      "path": "pi4/figures/pilot_resources.png",
+      "size_bytes": 76578,
+      "sha256": "0be2d854bf53360888ec5e71ea17a6ab0cd2841057e62ddfbdacc2d0139983eb"
+    },
+    {
+      "path": "pi4/figures/pilot_resources.svg",
+      "size_bytes": 48702,
+      "sha256": "e93a638f5d939977236d598f34eb40026b72ea308df791cc629ee48ffc31631a"
+    },
+    {
+      "path": "pi4/run_metrics.csv",
+      "size_bytes": 43064,
+      "sha256": "ba8bcbaee942395ca85952affa0ab4cae622674cf47ed7812cec64a0ab4046e4"
+    },
+    {
+      "path": "pi4/scaling.csv",
+      "size_bytes": 1009,
+      "sha256": "06ea91f6c8140ce85749289082854f677d69f4400a83884558ff9e5fdb5dde4e"
+    },
+    {
+      "path": "verify.py",
+      "size_bytes": 4182,
+      "sha256": "1bec91b8ecae36129c7910e9981d5822c1889c5160810ea932be9daaa142ff00"
+    }
+  ],
+  "publication_formatting": "CSV CRLF normalized to LF; SVG trailing whitespace normalized; PNG bytes unchanged; numeric values unchanged"
+}

@@ -1,0 +1,2 @@
+stage,model,condition,job_id,run_id,job_status,run_status,cleanup_status,success_rate,error
+smoke,Granite 3.3 2B,S-A,job_jetson12-smoke-prepared-granite-01-20261014-r3,20261015_221825_0a9e87,failed,failed,released,,SWEEP_CONDITION_MISMATCH: adjusted load

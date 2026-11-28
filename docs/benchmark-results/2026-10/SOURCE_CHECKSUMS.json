@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "medical/ko40/COHORT_RESOURCE_SUMMARY.json",
+      "sha256": "5162a2bfa71ab958dfe5004d0a3d763df0376f6ae5b7860d522b93945dc3846d"
+    },
+    {
+      "source_id": "medical/ko40/COHORT_SUMMARY.json",
+      "sha256": "e73cdb8fc6e8e8fa41901c9d1ec5f9b71785b2c4304f71c242e7f245ab5f0030"
+    },
+    {
+      "source_id": "medical/ko40/FINAL_MODEL_CHECKSUMS.json",
+      "sha256": "73aef5782b3a12fd7e4ba560a1c2a88207d17b6896dcde76184f8fd9962d468b"
+    },
+    {
+      "source_id": "medical/ko40/MANIFEST.json",
+      "sha256": "6b9f90f162e7ab83149398c14afe2c6b2b120562118c2b94f1b754ec97c063f1"
+    },
+    {
+      "source_id": "medical/ko40/REPORT.md",
+      "sha256": "6bfc9dd9f4784f8250c32151d723b4b774cda2418ef8b54a3b30b229a960d6c4"
+    },
+    {
+      "source_id": "medical/ko40/RESULT_INDEX.json",
+      "sha256": "dc90d2404ce7568bb14e3aa68f15f573a2e1fdcc3b7866a98249065bc263c71c"
+    },
+    {
+      "source_id": "medical/ko40/paired-comparison/index.json",
+      "sha256": "0d5f81fa3ce8250eeaaac7ff26b52998f7c50c36b624663a7720255fb99aa818"
+    },
+    {
+      "source_id": "medical/native/REPORT.md",
+      "sha256": "cba9f4dc7bb01e091fa33a8a666ab58c7fbbd65cf2c3ff4a00b88bdbbe52ee2c"
+    },
+    {
+      "source_id": "medical/native/RESULT_INDEX.json",
+      "sha256": "9e7f1b682dbf6a60b907f530dd7a69f57e1ba8623fa127beecb97a63311ab55c"
+    },
+    {
+      "source_id": "medical/next/REPORT.md",
+      "sha256": "fd21af51ebf0947a462c0a469eef2e8b19aabaaffb5d6f8e33733d63e872c3b8"
+    },
+    {
+      "source_id": "medical/next/RESULT_INDEX.json",
+      "sha256": "1d653c946b3d7e89f41c9b3623b82b8281bb4f6c08d6453769251b56427e559c"
+    },
+    {
+      "source_id": "medical/operations/REPORT.md",
+      "sha256": "648c4a87a92f172e96c7de966626fd8bb3ca212f86cb8546a362d0835fdcad87"
+    },
+    {
+      "source_id": "medical/operations/RESULT_INDEX.json",
+      "sha256": "5d27e62234c06d51f55bb95f1989b17cf5283060adde39f5a10af51aca8b6a8c"
+    },
+    {
+      "source_id": "medical/paired/REPORT.md",
+      "sha256": "80466e03caf5f893175acc637aaca065e1a294732513cf184a94535ede900502"
+    },
+    {
+      "source_id": "medical/paired/RESULT_INDEX.json",
+      "sha256": "d05c7e30df7485336a1b1c7e8568f3837cbe89dee1b782a7451a7091b29130fc"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/FINAL_REPORT.md",
+      "sha256": "4a34ee41a2ed8a834c6b0feb46e5d5d54a04cc6a541cfff650beae049a98d553"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/cell_summary.csv",
+      "sha256": "7703741f562b3f2c276fc35a9aba6f2de114df21e80f56ebf257cdb5ea03115c"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/coverage.csv",
+      "sha256": "bafafd32efc47581ef8d8e98b08b1c16a8135154c12bae6d67587e7e475467d8"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/execution_identity.json",
+      "sha256": "3a42d81b1828cdfc1ae489cb5faa4d9a6c1db2b9d7be4317c31be57b9654cdaa"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/execution_policy.json",
+      "sha256": "077982fd3c097298d1f62a48e23b579e83f8589829885b9fd0af8ccd7ee2b490"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/failures.csv",
+      "sha256": "ba50903f4eb32a457e8898df07031dd19283da949686108a4092759ba88deaf8"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/run_metrics.csv",
+      "sha256": "e11805e161ac1aa2c1065f8c38ac70efbf9cf2f13d40c892ba747cfa77d55616"
+    },
+    {
+      "source_id": "jetson2-v1-safety-stop/scaling.csv",
+      "sha256": "7703741f562b3f2c276fc35a9aba6f2de114df21e80f56ebf257cdb5ea03115c"
+    },
+    {
+      "source_id": "jetson2/FINAL_REPORT.md",
+      "sha256": "abdde02bf89de662c0b0d559e6240cbb19fb89c464b06680ac159a94a8bf9775"
+    },
+    {
+      "source_id": "jetson2/cell_summary.csv",
+      "sha256": "3590ef2c57f4715adb4ffc0d8db57d163a82348359aee18d0faf3896289f2cc0"
+    },
+    {
+      "source_id": "jetson2/coverage.csv",
+      "sha256": "4af30e35b9f8b6b0f9228cd03f788023ad0d0b43fc2ffafb6f5116f3344e9aa6"
+    },
+    {
+      "source_id": "jetson2/execution_identity.json",
+      "sha256": "d88f7835492770389523c9f3ad05d4436f1b79d25e828b643240fd4ca5efe4f3"
+    },
+    {
+      "source_id": "jetson2/execution_policy.json",
+      "sha256": "7e112020318f41d8e38572254f4baa526c49e55729bc3356578d477b05f9aebc"
+    },
+    {
+      "source_id": "jetson2/failures.csv",
+      "sha256": "93c8c94a544e750aac8090c5ef4285da32d2ee0755ad37bbf0342ddcd8ef0454"
+    },
+    {
+      "source_id": "jetson2/figures/test_performance.png",
+      "sha256": "5f457d9639e6c4fb0fa93125dd16634fc6ed598d3480f95607f79e62b5ba678f"
+    },
+    {
+      "source_id": "jetson2/figures/test_performance.svg",
+      "sha256": "ad4f32db41799d66abaec82a52f3c36943487cdb8817a6b1468b9bce33ef90e3"
+    },
+    {
+      "source_id": "jetson2/figures/test_resources.png",
+      "sha256": "e03294ff404c70edf56ef2be59035a1d50aebceb6acda5cfc6112b869ca5de08"
+    },
+    {
+      "source_id": "jetson2/figures/test_resources.svg",
+      "sha256": "f5945ce2941df2075585e348306f06354d6eed6b6ac7244a56e48bd09582c65e"
+    },
+    {
+      "source_id": "jetson2/run_metrics.csv",
+      "sha256": "7d9a00aa66b299b5ae820f32e0fef9e4829dcea24b39963c7ad460e57fe2d0ee"
+    },
+    {
+      "source_id": "jetson2/scaling.csv",
+      "sha256": "1b2afdc4de9f2637ef03cfc86bd7953e660821718834afa9fcb58e5f3b84da6f"
+    },
+    {
+      "source_id": "jetson2/test_plan.json",
+      "sha256": "5cb8c97560d8c1bb69af9e041655065d3d803252675d0b5ba0377e37c0de81c9"
+    },
+    {
+      "source_id": "pi4/FINAL_REPORT.md",
+      "sha256": "c4813033301cf9ea3930ca67ffe1ae94566d2f954e204a9150d16dddfd032f6b"
+    },
+    {
+      "source_id": "pi4/campaign_identity.json",
+      "sha256": "5e2701ab156b4b73d1827694423099a680e3b77eed875073c7b0809acf9a2850"
+    },
+    {
+      "source_id": "pi4/cell_summary.csv",
+      "sha256": "2a7fb41e4fe3efab5763ea75ebacac802563d26279c64f8005c14a7a5529d28f"
+    },
+    {
+      "source_id": "pi4/coverage.csv",
+      "sha256": "94bf95489cf8854a33073f248a7b37db68ec7ff8f6a0286ccb8c1b4ffd774bdc"
+    },
+    {
+      "source_id": "pi4/execution_policy.json",
+      "sha256": "50db61abb99fadd7389a9e556f30d8a4796afdbf004fc407b4be06d5f2312155"
+    },
+    {
+      "source_id": "pi4/failures.csv",
+      "sha256": "2a7ba6b6cae37c43735e605e1da04adca49b3262f08ffcef7d8fe38841749815"
+    },
+    {
+      "source_id": "pi4/figures/main_performance.png",
+      "sha256": "8c93822f37cffd3dcfcf4a4e2b4104e69a69f3619b34126040a130bc061138f8"
+    },
+    {
+      "source_id": "pi4/figures/main_performance.svg",
+      "sha256": "f540480733ebf070a1223114a8d7d9e8e1a0edbfabdbc8587a590986df378605"
+    },
+    {
+      "source_id": "pi4/figures/main_resources.png",
+      "sha256": "bed9c38d581ac56bb5ffdf941e394753f2b252d39b8c2f4c08a091efbe1982d7"
+    },
+    {
+      "source_id": "pi4/figures/main_resources.svg",
+      "sha256": "7659a742e0c24fe12fe6d21e3f1738c42a73352f93748641a7ac1ebc12ad7ff1"
+    },
+    {
+      "source_id": "pi4/figures/pilot_performance.png",
+      "sha256": "deadfd15db7dfc12dbec3cad3ab9ed309e77f36c5a6d22bd796d2b34131c9785"
+    },
+    {
+      "source_id": "pi4/figures/pilot_performance.svg",
+      "sha256": "a7239c481916358e0e804631c2342c678e08e244b39f960418c1a041cfb609a9"
+    },
+    {
+      "source_id": "pi4/figures/pilot_resources.png",
+      "sha256": "0be2d854bf53360888ec5e71ea17a6ab0cd2841057e62ddfbdacc2d0139983eb"
+    },
+    {
+      "source_id": "pi4/figures/pilot_resources.svg",
+      "sha256": "ff728b0b9ee32a2e78777bfb42d81d5fa8a960cde2e7a38a8b3eefde588aaf13"
+    },
+    {
+      "source_id": "pi4/main_plan.json",
+      "sha256": "0e6b033972f1a6af226da6ba1c28ff96531d2b2190424438a1fdda167bc5bb03"
+    },
+    {
+      "source_id": "pi4/run_metrics.csv",
+      "sha256": "cb25774bad7d6b9d637eb7992954a2785c459d324eb84232ee7e5a8a60254eb9"
+    },
+    {
+      "source_id": "pi4/scaling.csv",
+      "sha256": "19f1fb018c2103b9d9587d2f559a07c2d282dfd7a7e8636e02b55fc1e5f59aaf"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+stage,planned,started,completed,failed,pending,status
+test,30,0,0,0,30,not_started

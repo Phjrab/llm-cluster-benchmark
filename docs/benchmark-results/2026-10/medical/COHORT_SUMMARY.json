@@ -1,0 +1,41 @@
+{
+  "scope": "same J4, same forty questions, descriptive only",
+  "cohorts": [
+    {
+      "model_id": "granite-3.3-2b/granite-3.3-2b-instruct-Q4_K_M.gguf",
+      "requests": 40,
+      "successful": 40,
+      "ttft_median_s": 1.303995,
+      "e2e_median_s": 67.38432399999999,
+      "strict_objective_pass": 2,
+      "objective_denominator": 9,
+      "parse_failures": 3,
+      "human_review_pending": 30,
+      "truncated": 13
+    },
+    {
+      "model_id": "qwen2.5-1.5b/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "requests": 40,
+      "successful": 40,
+      "ttft_median_s": 1.1514570000000002,
+      "e2e_median_s": 36.1562005,
+      "strict_objective_pass": 0,
+      "objective_denominator": 9,
+      "parse_failures": 10,
+      "human_review_pending": 30,
+      "truncated": 8
+    },
+    {
+      "model_id": "qwen3-4b/Qwen3-4B-Q4_K_M.gguf",
+      "requests": 40,
+      "successful": 40,
+      "ttft_median_s": 1.2028465000000002,
+      "e2e_median_s": 36.572683,
+      "strict_objective_pass": 4,
+      "objective_denominator": 9,
+      "parse_failures": 1,
+      "human_review_pending": 30,
+      "truncated": 1
+    }
+  ]
+}

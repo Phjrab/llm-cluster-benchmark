@@ -1,0 +1,2 @@
+stage,model,condition,job_id,run_id,job_status,run_status,cleanup_status,success_rate,error
+test,Granite 3.3 2B,S-B,job_sweep_a5f85d6047e96cd54c6e,20261016_123743_f06ac9,failed,cancelled,released,0.8,jetson-worker-02: <urlopen error timed out>
