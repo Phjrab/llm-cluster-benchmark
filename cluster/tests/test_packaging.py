@@ -190,6 +190,8 @@ class WheelInstallationTests(unittest.TestCase):
                 expected_package_files = {
                     "cluster/__init__.py",
                     "cluster/domain/errors.py",
+                    "cluster/benchmark/diagnostics.py",
+                    "cluster/infrastructure/request_diagnostics.py",
                     "cluster/config/experiment_defaults.json",
                     "cluster/config/model_catalog.json",
                     "cluster/config/nodes.example.csv",
@@ -200,12 +202,22 @@ class WheelInstallationTests(unittest.TestCase):
                     "cluster/dashboard/static/js/sweep-builder.js",
                     "cluster/dashboard/static/js/sweep-control.js",
                     "cluster/dashboard/static/js/sweep-results.js",
+                    "cluster/medical/__main__.py",
+                    "cluster/medical/data/medical_prompts.ko.jsonl",
+                    "cluster/medical/data/medical_prompts.en_paired.jsonl",
+                    "cluster/medical/data/models.json",
+                    "cluster/medical/evaluation/medical_rubrics.EVALUATOR_ONLY.jsonl",
                     "cluster/requirements-runtime.txt",
                     "cluster/rpc/runtime.sh",
                     "cluster/worker/start.sh",
                     "cluster/worker/stop.sh",
                     "cluster/worker_setup.sh",
                 }
+                expected_package_files.update(
+                    path.relative_to(ROOT).as_posix()
+                    for path in (ROOT / "cluster/dashboard/static/fonts").rglob("*")
+                    if path.is_file()
+                )
                 self.assertTrue(expected_package_files.issubset(names), sorted(expected_package_files - names))
                 self.assertFalse(any(name.startswith("cluster/tests/") for name in names))
                 self.assertFalse(any(".run/" in name or name.endswith(".gguf") for name in names))
