@@ -16,6 +16,8 @@
 
 삭제할 때마다 `archive/<브랜치>`를 원격에 먼저 push했다. 삭제 직전에 원격 태그와 브랜치의 SHA 일치, 열린 PR의 head·base 사용 여부, main 조상 관계(또는 CAD의 트리 동등성)를 확인했다. 삭제는 확인한 SHA를 고정하는 Git lease를 사용했다. 기존 PR의 **통합 전** tip도 `archive/pre-consolidation-20261205/codex/operational-observability-hardening`과 `archive/pre-consolidation-20261205/codex/publish-benchmark-results-20261128`에 보관했다.
 
+이 보고서는 [PR #5](https://github.com/Phjrab/llm-cluster-benchmark/pull/5)로 제출했다. 보고서용 임시 브랜치 `chore/branch-cleanup-report-20261205`는 최초 7개 정리가 끝난 뒤 생성했다. 이 브랜치의 백업 태그는 `archive/chore/branch-cleanup-report-20261205`이다.
+
 ## 이번에 수행한 오프라인 검사와 CI
 
 - #3 `dd6cf0e`에서 Linux quality gate, macOS controller gate, Browser E2E가 통과했다. [PR 실행](https://github.com/Phjrab/llm-cluster-benchmark/actions/runs/47532818510) · [push 실행](https://github.com/Phjrab/llm-cluster-benchmark/actions/runs/47532815329)
