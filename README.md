@@ -10,17 +10,26 @@ job과 결과 조회를 맡고, 실제 GGUF 추론은 플랫폼별 Worker가 수
 기본 비교는 Jetson끼리 또는 Raspberry Pi끼리 진행하며, 혼합 장치 RPC는
 별도의 탐색적 경로입니다.
 
-| 단계 | 확인된 상태 | 근거와 한계 |
-|---|---|---|
-| 구현 | Worker 관리, 여러 전략, 결과·실패 보존, 분석/export 도구 | [운영 가이드](docs/operations-and-research-guide.md) |
-| 과거 실장비 | 2026-08-21 Jetson 3대 + Pi 3대 기능 검증 기록 | [6 Worker acceptance](docs/refactor/hardware-six-worker-acceptance-20260821.md); 현재 장비 상태 아님 |
-| Pilot v5 | 29 attempts 중 28 successful observations, 실패 1건 보존 | [당시 결정](docs/roadmap/phase-09-pilot-experiment.md); 현재 소스·runtime 승인 아님 |
-| 후속 Pilot | v6는 13 completed에서 중단; Pi-only v7은 22 attempts 중 19 completed이나 `freeze_ready=false` | [현재 gate](docs/research/formal-gate-reconciliation.md), [H01](docs/followups/sweep-context-model-rpc/H01-report.md) |
-| Formal | `formal_execution_allowed=false`; 1,080 runs는 계획량 | [matrix](config/research/formal_experiment_matrix.json) |
+## 현재 상태와 실측 결과
 
-v5 이후 측정·admission 소스가 바뀌어 현재 소스 pilot 재검증과 runtime/source
-re-lock이 필요합니다. Pi-only v7은 Jetson 증거를 대체하지 못하고 실패율·요청 성공률
-조건도 충족하지 못했습니다. Formal 결과나 장치 간 최종 성능 순위는 아직 없습니다.
+Dashboard에서 Worker 등록, 실험 구성, Sweep 진행 상황과 실패 기록을 관리할 수 있습니다. Jetson 의료 텍스트용 프롬프트·계획·오프라인 평가 도구도 포함합니다. Jetson 4대용 준비 스냅샷의 실행 목록은 비어 있고, 정식 실험과 임상 검토는 대기 중입니다. [운영 가이드](docs/operations-and-research-guide.md) · [의료 벤치마크 사용 안내](docs/followups/jetson4-medical/USER_GUIDE.md) · [준비 상태](docs/followups/jetson4-medical/RESULTS_NOT_RUN.json)
+
+아래는 2026년 10월 14~24일의 탐색적 실장비 기록입니다. 장비 구성과 모델별 조건은 각 연구의 보고서에 있습니다. [실측 결과 모음](docs/benchmark-results/2026-10/README.md)
+
+| 장비와 범위 | 저장된 본 측정 결과 | 근거 |
+|---|---|---|
+| Raspberry Pi 5 8GB 네 대 | 80/80회 완료, 요청 640건 기록. Pilot 18회 완료는 별도 집계했습니다. | [실행별 CSV](docs/benchmark-results/2026-10/pi4/run_metrics.csv) |
+| Jetson Orin Nano Super 두 대, v2 | 30회 중 29회 완료·1회 실패. 요청 240건 중 237건을 기록했습니다. 236건 성공, 1건 실패, 3건 미기록. | [실행별 CSV](docs/benchmark-results/2026-10/jetson2/run_metrics.csv) |
+| Jetson 두 대, 이전 v1 | 모델 로딩 중 메모리 할당 실패로 중단해 본 측정은 0/30회입니다. | [중단 기록](docs/benchmark-results/2026-10/jetson2-v1-safety-stop/REPORT.md) |
+| Jetson J4 한 대, 한국어 의료 텍스트 | 3모델이 같은 40문항을 실행했습니다. 본 결과 120회는 신규 96회와 이전 측정 24회로 구성됩니다. 별도 입력 검증 96회도 기록했습니다. | [실행 이력](docs/benchmark-results/2026-10/medical/jobs.json) · [요청별 결과](docs/benchmark-results/2026-10/medical/request_metrics.json) |
+
+저장소 루트에서 Python 표준 라이브러리로 공개 결과 파일 48개의 SHA-256, 표본 수, 실패 분모와 링크를 검증할 수 있습니다. 이 검사는 장비 연결 없이 실행됩니다. [검증기](docs/benchmark-results/2026-10/verify.py)
+
+```bash
+python3 docs/benchmark-results/2026-10/verify.py
+```
+
+정식 실험은 현재 소스의 pilot 재검증과 runtime/source 재고정을 기다립니다. v5는 29회 시도 중 28회 성공했고, v6는 13회 완료 후 중단됐습니다. Pi 전용 v7은 22회 시도 중 19회 완료해 `freeze_ready=false`입니다. 정식 matrix의 1,080회는 계획량이고 `formal_execution_allowed=false`입니다. [Pilot 및 승인 기록](docs/research/formal-gate-reconciliation.md) · [v6·v7 결과](docs/followups/sweep-context-model-rpc/H01-report.md) · [정식 실험 설정](config/research/formal_experiment_matrix.json)
 
 ```mermaid
 flowchart LR
@@ -49,8 +58,8 @@ Broadcast의 `physical_cluster_tokens_per_s`에는 복제 응답이 모두 들�
 baseline과 통제된 비교 축을 선택해 단일 그래프와 run table을 함께 봅니다.
 Controller 관리 상태는 추론 Worker와 별도 표시합니다.
 
-상단 ☀/☾ 버튼으로 **화이트·다크 모드**를 전환합니다. 첫 방문은 macOS의
-화면 모드를 따르고, 직접 선택한 모드는 브라우저에 저장됩니다. 입력·선택·비교
+상단 ☀/☾ 버튼으로 **화이트·다크 모드**를 전환합니다. 처음 열면 브라우저가 감지한
+시스템 테마를 따르고, 직접 선택한 모드는 브라우저에 저장됩니다. 입력·선택·비교
 baseline·스윕 승인 상태를 유지하며 논문용 export는 흰 배경을 사용합니다.
 [테마 검증·캡처·로컬 적용 기록](docs/ui-redesign/THEMES.md)을 참고하세요.
 
@@ -69,37 +78,30 @@ speedup은 `N/A`이며, 결측 전력은 0W로 바꾸지 않습니다. 실행 �
 |---|---|
 | ![synthetic fixture Experiment Matrix; 실장비 결과 아님](docs/ui-redesign/captures/after-matrix-1440.png) | ![synthetic fixture baseline 비교; 실측 성능 아님](docs/ui-redesign/captures/after-compare-1440.png) |
 
-과거 2026-09-28 fixture 화면은 [Worker 관리](docs/images/readme/02_nodes.png),
-[실험 설계](docs/images/readme/04_experiment_builder.png),
-[결과 화면](docs/images/readme/06_results.png)에 보존했습니다. 과거 화면의
-`18.3 tok/s`, `0.42 s` 역시 레이아웃용 fixture 값이며 benchmark 측정치가 아닙니다.
-당시 원본 구분은 로컬 `llm_cluster_ui_capture_2026-09-28/pages_v3/` manifest에 있습니다.
+이전 UI의 [Worker 관리](docs/images/readme/02_nodes.png), [실험 설계](docs/images/readme/04_experiment_builder.png), [결과 화면](docs/images/readme/06_results.png)도 fixture로 만든 예시입니다. 브라우저 개발 검사에는 Node.js 22 이상과 프로젝트에 고정된 Playwright를 사용합니다. [개발 검사 안내](CONTRIBUTING.md) · [화면 검증 기록](docs/ui-redesign/VALIDATION.md)
 
-개발 검증과 실제 before/after 재생성은 기존 Node 22+/고정 Playwright 환경에서
-다음 명령으로 진행합니다. 캡처는 static loopback 서버와 API fixture만 사용하며
-SSH·다운로드·실험·campaign·전력 변경을 실행하지 않습니다. `after`는 Dashboard
-소스가 커밋된 상태에서만 허용합니다.
+## Controller 설치와 실행
+
+macOS에 Git과 Python 3.10 이상을 준비합니다. 설치 스크립트가 Controller용 Python 패키지를 내려받아 이 저장소의 `.venv`에 설치하고 빈 Worker 목록을 만듭니다. 기존 목록이 있으면 보존합니다. Dashboard는 모델이나 Worker 없이 열 수 있습니다. [Python 요구 사항](pyproject.toml) · [설치 스크립트](scripts/setup-controller)
 
 ```bash
-DASHBOARD_TEST_PORT=46176 npm test
-npm run capture:ui -- before
-npm run capture:ui -- after
-```
-
-## Controller quick start
-
-Controller는 Python 3.10 이상이 필요합니다. Node.js/Playwright는 개발용
-브라우저 검사와 일부 PNG export에 필요하며 일반 Dashboard 시작 조건은 아닙니다.
-
-```bash
-git clone https://github.com/Phjrab/llm-cluster-benchmark
+git clone https://github.com/Phjrab/llm-cluster-benchmark.git
 cd llm-cluster-benchmark
 ./scripts/setup-controller
-llm-cluster start
-llm-cluster status
+./scripts/llm-cluster start
+./scripts/llm-cluster status
 ```
 
-Dashboard 기본 주소는 `http://127.0.0.1:8080/`입니다.
+브라우저에서 기본 주소 `http://127.0.0.1:8080/`을 엽니다. 다음 명령으로 로그 확인, 재시작, 종료를 수행합니다. Worker 관리 CLI의 도움말도 같은 가상환경에서 열 수 있습니다.
+
+```bash
+./scripts/llm-cluster logs
+./scripts/llm-cluster restart
+./scripts/llm-cluster stop
+./.venv/bin/python -m cluster.clusterctl --help
+```
+
+설치 시 `~/.local/bin/llm-cluster` 링크도 생성합니다. 이 디렉터리가 PATH에 있으면 저장소 밖에서도 `llm-cluster`를 사용할 수 있습니다.
 
 ### Study 결과의 Sweep 자동 등록
 
@@ -126,35 +128,27 @@ study를 자동 재실행하지 않습니다. Dashboard Builder에서 만든 Swe
 페이지 이동 중에는 실험 입력값, 모델·노드 선택과 실행 상태가 유지됩니다.
 브라우저를 새로고침할 때 저장하지 않은 입력값까지 보존하는 기능은 아닙니다.
 
-`setup-controller`가 `~/.local/bin` 링크와 셸 PATH 안내를 만듭니다. 기존
-터미널에서 `llm-cluster`를 찾지 못하면 새 셸을 열거나
-`export PATH="$HOME/.local/bin:$PATH"`를 실행하세요.
+## Worker 설치
 
-```bash
-llm-cluster logs
-llm-cluster restart
-llm-cluster stop
-```
-
-`llm-cluster`는 로컬 Dashboard만 관리합니다. 원격 Worker 제어 및 점검은 다음
-호환 CLI에서 수행합니다.
-
-```bash
-python -m cluster.clusterctl --help
-```
-
-## Worker setup
-
-프로젝트를 각 Jetson 또는 Raspberry Pi에 배포한 뒤 Worker에서 실행합니다.
+Jetson Orin 또는 Raspberry Pi 5의 ARM64 Debian/Ubuntu 계열 Linux에서 저장소를 복제한 뒤 해당 Worker 안에서 실행합니다. Jetson에는 JetPack/CUDA가 준비되어 있어야 합니다. 시스템 패키지 설치에는 root 또는 비대화형 `sudo -n` 권한이 필요합니다. [Worker 설치 코드](cluster/worker_setup.sh)
 
 ```bash
 ./scripts/setup-worker
 ```
 
-시스템 패키지는 고정 allowlist와 passwordless `sudo -n` 조건에서만 자동 설치하고,
-Python/inference 패키지는 프로젝트의 `.venv`에 설치합니다. Jetson은 CUDA,
-Raspberry Pi 5는 OpenBLAS backend를 검증하며 pinned native llama.cpp RPC runtime도
-준비합니다.
+Worker 설치기는 Python 환경과 플랫폼별 추론 의존성을 준비합니다. Jetson은 CUDA, Raspberry Pi 5는 OpenBLAS를 사용합니다. 이번 점검에서는 macOS 15와 Python 3.13에서 Controller 설치·실행을 검증하고, Worker 설치기는 셸 문법과 플랫폼 선택 코드를 확인했습니다. 장비에서 기록한 기능 검사와 추론 결과는 별도로 보존되어 있습니다. [6대 Worker 기능 검증](docs/refactor/hardware-six-worker-acceptance-20260821.md) · [10월 실행별 결과](docs/benchmark-results/2026-10/README.md)
+
+## 저장소 구조와 기여
+
+| 경로 | 내용 |
+|---|---|
+| [cluster/](cluster/) | Controller Dashboard, Worker, 벤치마크 실행기, 의료 평가와 테스트 |
+| [config/research/](config/research/) | 실험 matrix, pilot 계획, 연구 승인 상태 |
+| [scripts/](scripts/) | Controller·Worker 설치, Controller 실행, CI 및 분석 도구 |
+| [docs/](docs/) | 운영 가이드, 실험 근거, 공개 결과와 유지보수 기록 |
+| [hardware/](hardware/) | Jetson·Pi 클러스터 적층 구조의 CAD 설계 자료 |
+
+장기 기준 브랜치는 `main`입니다. 새 작업은 최신 `main`에서 작업 브랜치를 만들고 테스트를 통과한 PR로 통합합니다. 이번에 정리한 브랜치별 복구 태그와 PR은 [브랜치 정리 기록](docs/maintenance/branch-cleanup-20261205.md)에 있습니다.
 
 ## Documentation
 
