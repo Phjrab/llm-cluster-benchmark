@@ -39,6 +39,24 @@ DescribeNode = Callable[[Any], Dict[str, Any]]
 TelemetrySnapshot = Callable[[Any], Dict[str, Any]]
 
 
+def native_input_evidence(config, loaded, records):
+    """Small hash-only proof; response quality is deliberately not an admission gate."""
+    if config.input_binding is None:
+        return []
+    output = []
+    for actual in loaded:
+        prepared = actual.get("input_preparation") or {}
+        rows = [row for row in records if row.get("node") == actual.get("node")]
+        keys = ("preparation_id", "model_sha256", "prompt_sha256", "template_hash",
+                "input_tokens", "input_token_source", "input_tokens_exact",
+                "rendered_prompt_sha256", "rendered_prompt_hash_source")
+        if rows and all(row.get("ok") is True and all(row.get(k) == prepared.get(k) for k in keys)
+                        for row in rows):
+            output.append({"node": actual["node"], "successful_requests": len(rows),
+                           **{k: prepared.get(k) for k in keys}})
+    return output
+
+
 def benchmark_parameters(config: ExperimentConfig) -> Dict[str, Any]:
     strategy = get_strategy(config.execution_strategy)
     return {
@@ -263,6 +281,7 @@ class BenchmarkRunner:
         progress: Optional[ProgressCallback] = None,
         cancel_event: Optional[threading.Event] = None,
     ) -> Dict[str, Any]:
+        config = replace(config)
         config.validate()
         cancel_event = cancel_event or threading.Event()
         validate_strategy(nodes, config)
@@ -307,7 +326,12 @@ class BenchmarkRunner:
         power = RunPowerIntegrityTracker(persistence.emit)
         records: List[Dict[str, Any]] = []
         postflight_recorded = False
+        from .diagnostics import RunDiagnostics
+        diagnostics = None
         try:
+            if config.diagnostics_mode == "lifecycle":
+                diagnostics = RunDiagnostics(persistence.run_dir, run_id, config, cancel_event)
+            config._diagnostic_run = diagnostics
             self._observe_power(power, nodes, "preflight")
             warnings.extend(power.human_warning_messages())
             if strategy.execution_backend == "rpc":
@@ -363,10 +387,10 @@ class BenchmarkRunner:
                             raise RuntimeError(
                                 f"Failed to load model on {node.name}: {exc}"
                             ) from exc
-                from cluster.domain.runtime_profile import require_applied_profile, require_prepared_input
+                from cluster.domain.runtime_profile import require_applied_profile, require_prepared_input, preparation_trace
                 for info in loaded:
                     require_applied_profile(info, config)
-                    if config.sweep is not None:
+                    if preparation_trace(config) is not None:
                         if info.get("input_preparation_error"):
                             raise ValueError(info["input_preparation_error"])
                         require_prepared_input(info.get("input_preparation") or {}, config)
@@ -495,6 +519,8 @@ class BenchmarkRunner:
                 "nodes": [node.name for node in nodes],
                 "participant_nodes": participant_nodes,
                 "actual_model_config": loaded,
+                **({"native_input_evidence": native_input_evidence(config, loaded, records)}
+                   if config.input_binding is not None else {}),
                 "model_compatibility": model_compatibility_evidence(
                     config, participant_nodes, loaded, records, status=final_status
                 ),
@@ -638,6 +664,9 @@ class BenchmarkRunner:
             exc.args = tuple(persistence.safe_artifact(item) for item in exc.args)
             raise
         finally:
+            if diagnostics is not None:
+                diagnostics.observe_cancel()
+                diagnostics.journal.close()
             instrumentation.stop_scenario()
             if rpc_session is not None:
                 persistence.emit(
