@@ -1,0 +1,5 @@
+stage,model,condition,job_id,run_id,job_status,run_status,cleanup_status,success_rate,error
+smoke-pre-r3,Qwen2.5 1.5B,S-A,job_20261014_122832_743234,20261014_122832_b0c071,failed,failed,released,,Warmup failed on pi-worker-01: HTTP Error 409: Conflict
+smoke-pre-r3,Qwen2.5 1.5B,S-A,job_20261014_123136_1f7bad,20261014_123136_a9d7e6,cancelled,completed,released,1.0,RECONCILIATION_REQUIRED: A quarantined lease needs explicit reconciliation
+smoke-pre-r3,Qwen2.5 1.5B,S-A,job_smoke-prepared-qwen-01-20261014,20261014_124104_aecf0d,failed,failed,released,,SWEEP_INPUT_PREPARATION_FAILED
+smoke-pre-r3,Qwen2.5 1.5B,S-A,job_smoke-prepared-qwen-01-20261014-r2,20261014_124538_a4f7eb,failed,cancelled,released,0.5,pi-worker-01: <urlopen error [Errno 61] Connection refused>

@@ -1,0 +1,26 @@
+{
+  "controller_source": "e81e2b5ce84d9f9bc338e0da131f115d9ad8166e",
+  "worker_source": "e81e2b5ce84d9f9bc338e0da131f115d9ad8166e",
+  "runtime_fingerprint": "05e2c27b3bf0eff2",
+  "policy": {
+    "scope": "Jetson Worker01/02 only; separate exploratory study; no RPC",
+    "context": 2048,
+    "threads": 6,
+    "batch": 256,
+    "temperature": 0,
+    "top_p": 0.9,
+    "seed": 42,
+    "request_socket_timeout_s": 600,
+    "cooling_min_s": 180,
+    "energy": "N/A without external meter",
+    "source": "e81e2b5ce84d9f9bc338e0da131f115d9ad8166e",
+    "runtime": "05e2c27b3bf0eff2",
+    "gpu_factory_layers": 30,
+    "output_cap": 128,
+    "cooling_target_c": 65,
+    "cache": "per-run reload; warm/as-served within run",
+    "hardware_jobs_at_once": 1,
+    "power_mode": "observe and hold MAXN_SUPER id2; no system/power changes",
+    "automatic_retry": false
+  }
+}

@@ -158,6 +158,7 @@ Raspberry Pi 5는 OpenBLAS backend를 검증하며 pinned native llama.cpp RPC r
 
 ## Documentation
 
+- [Measured Raspberry Pi / Jetson benchmark results](docs/benchmark-results/README.md)
 - [Cluster operation guide](cluster/README.md)
 - [Operations and research interpretation guide](docs/operations-and-research-guide.md)
 - [Security policy](SECURITY.md)

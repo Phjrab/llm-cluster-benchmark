@@ -1,0 +1,41 @@
+[
+  {
+    "model_id": "granite-3.3-2b/granite-3.3-2b-instruct-Q4_K_M.gguf",
+    "throughput_per_run_median_tokens_s": 4.130264,
+    "peak_temperature_c": 45.41,
+    "minimum_system_available_bytes": 4264296448.0,
+    "maximum_worker_api_rss_bytes": 2733387776,
+    "maximum_swap_used_bytes": 245366784.0,
+    "recorded_measurement_samples": 1368,
+    "energy_complete_runs": 9,
+    "runs": 40,
+    "sensor_scope": "jtop board sensor only; no external AC/controller/switch energy",
+    "measurement_scope": "Fresh existing telemetry during the measurement interval only; no post-run samples"
+  },
+  {
+    "model_id": "qwen2.5-1.5b/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "throughput_per_run_median_tokens_s": 6.994184499999999,
+    "peak_temperature_c": 43.5,
+    "minimum_system_available_bytes": 4581564088.32,
+    "maximum_worker_api_rss_bytes": 2567966720,
+    "maximum_swap_used_bytes": 77332480.0,
+    "recorded_measurement_samples": 714,
+    "energy_complete_runs": 26,
+    "runs": 40,
+    "sensor_scope": "jtop board sensor only; no external AC/controller/switch energy",
+    "measurement_scope": "Fresh existing telemetry during the measurement interval only; no post-run samples"
+  },
+  {
+    "model_id": "qwen3-4b/Qwen3-4B-Q4_K_M.gguf",
+    "throughput_per_run_median_tokens_s": 3.3422525,
+    "peak_temperature_c": 44.78,
+    "minimum_system_available_bytes": 3549922590.72,
+    "maximum_worker_api_rss_bytes": 4286066688,
+    "maximum_swap_used_bytes": 245891072.0,
+    "recorded_measurement_samples": 723,
+    "energy_complete_runs": 17,
+    "runs": 40,
+    "sensor_scope": "jtop board sensor only; no external AC/controller/switch energy",
+    "measurement_scope": "Fresh existing telemetry during the measurement interval only; no post-run samples"
+  }
+]
